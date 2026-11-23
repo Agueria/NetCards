@@ -12,6 +12,7 @@ Run this after every milestone, on desktop Chrome and on the iPhone (live GitHub
 - [ ] Application → Service Workers → check "Offline" → reload: app opens; Decks, a deck, Study, Stats all render.
 - [ ] Network → Offline: yellow banner appears; back online: banner gone + "Back online" toast.
 - [ ] Create deck → add 3 cards → reload → data persists (Application → IndexedDB → netcards).
+- [ ] Answer a few cards, then open Stats: the totals, the box bars and today's bar (the last one) change.
 - [ ] Edit a card, delete a card, rename deck, delete deck - each updates the screen without reload.
 - [ ] Bump `CACHE_NAME` → reload → "New version available" toast → Reload → old cache gone.
 - [ ] Application → Manifest: no warnings; "Install" icon visible in the address bar.

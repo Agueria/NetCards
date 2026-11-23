@@ -14,7 +14,7 @@
 
 // Bump this on every release. A changed sw.js makes the browser install the new worker, which
 // precaches the new files into a NEW cache; the old cache is deleted in 'activate'.
-const CACHE_NAME = 'netcards-v12';
+const CACHE_NAME = 'netcards-v14';
 
 // Everything the app needs to start offline. cache.addAll fails completely if one URL is missing,
 // so every new file must be added here (tools/check-precache.mjs verifies this later).
@@ -38,6 +38,7 @@ const PRECACHE = [
   './js/db.js',
   './js/scheduler.js',
   './js/badge.js',
+  './js/statsCalc.js',
   './js/media/camera.js',
   './js/media/recorder.js',
   './js/views/decks.js',
