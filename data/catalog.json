@@ -1,0 +1,23 @@
+[
+  {
+    "id": "ccna-fundamentals",
+    "name": "CCNA: Network Fundamentals",
+    "description": "OSI and TCP/IP models, switches and routers, core protocols",
+    "file": "data/decks/ccna-fundamentals.json",
+    "cardCount": 25
+  },
+  {
+    "id": "ccna-subnetting",
+    "name": "CCNA: IPv4 Addressing and Subnetting",
+    "description": "Masks, CIDR, host counts, private ranges, IPv6 basics",
+    "file": "data/decks/ccna-subnetting.json",
+    "cardCount": 25
+  },
+  {
+    "id": "ccna-switching",
+    "name": "CCNA: Switching, VLANs and Trunking",
+    "description": "VLANs, 802.1Q trunks, inter-VLAN routing, spanning tree",
+    "file": "data/decks/ccna-switching.json",
+    "cardCount": 20
+  }
+]

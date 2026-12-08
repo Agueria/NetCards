@@ -1,0 +1,31 @@
+{
+  "name": "CCNA: Network Fundamentals",
+  "description": "OSI and TCP/IP models, switches and routers, core protocols",
+  "cards": [
+    { "front": "How many layers does the OSI model have? Name them from bottom to top.", "back": "Seven: Physical, Data Link, Network, Transport, Session, Presentation, Application." },
+    { "front": "At which OSI layer does a switch make its forwarding decisions?", "back": "Layer 2 (Data Link). It forwards frames based on destination MAC addresses." },
+    { "front": "At which OSI layer does a router make its forwarding decisions?", "back": "Layer 3 (Network). It forwards packets based on destination IP addresses." },
+    { "front": "What is the PDU called at Layer 2, Layer 3 and Layer 4?", "back": "Layer 2: frame. Layer 3: packet. Layer 4: segment (TCP) or datagram (UDP)." },
+    { "front": "What are the four layers of the TCP/IP model?", "back": "Link (network access), Internet, Transport, Application." },
+    { "front": "How long is a MAC address and how is it usually written?", "back": "48 bits, written as 12 hexadecimal digits (e.g. 00:1A:2B:3C:4D:5E). The first 24 bits are the vendor OUI." },
+    { "front": "What does a switch do with a frame whose destination MAC is not in its MAC address table?", "back": "It floods the frame out of every port except the one it arrived on (unknown unicast flooding)." },
+    { "front": "How does a switch learn MAC addresses?", "back": "It reads the source MAC of each incoming frame and records it together with the port it arrived on." },
+    { "front": "What is the key difference between a hub and a switch?", "back": "A hub repeats every signal to all ports (one collision domain); a switch forwards a frame only to the port of the destination MAC, so every port is its own collision domain." },
+    { "front": "What is a broadcast domain, and which device separates broadcast domains?", "back": "All devices that receive a Layer 2 broadcast. Routers separate broadcast domains (and so do VLANs on a switch)." },
+    { "front": "What does ARP do?", "back": "Address Resolution Protocol maps a known IPv4 address to the MAC address of a device on the local network." },
+    { "front": "What is the main difference between TCP and UDP?", "back": "TCP is connection-oriented and reliable (handshake, sequence numbers, acknowledgements, retransmission). UDP is connectionless with no reliability features but less overhead." },
+    { "front": "Describe the TCP three-way handshake.", "back": "Client sends SYN, server replies SYN-ACK, client sends ACK. After that, data can flow in both directions." },
+    { "front": "Which well-known ports do HTTP, HTTPS, SSH and DNS use?", "back": "HTTP 80, HTTPS 443, SSH 22, DNS 53 (UDP and TCP)." },
+    { "front": "What does DHCP do, and what are the four messages of a lease?", "back": "It assigns IP configuration automatically. Discover, Offer, Request, Acknowledge (DORA)." },
+    { "front": "What does DNS do?", "back": "It resolves human-readable names such as example.com into IP addresses." },
+    { "front": "What is the default gateway?", "back": "The router address a host sends traffic to when the destination is outside its own subnet." },
+    { "front": "When is a crossover cable needed instead of a straight-through cable?", "back": "Historically between like devices (switch to switch, PC to PC). Modern devices use auto MDI-X, so either cable usually works." },
+    { "front": "What is the maximum length of a copper twisted-pair Ethernet segment?", "back": "100 metres." },
+    { "front": "What are the two main types of fibre-optic cable and when is each used?", "back": "Single-mode (laser, long distances) and multimode (LED or VCSEL, shorter distances inside buildings)." },
+    { "front": "What does the ping command test, and which protocol does it use?", "back": "Reachability and round-trip time, using ICMP Echo Request and Echo Reply." },
+    { "front": "How does traceroute discover the path to a destination?", "back": "It sends packets with increasing TTL values; each router that drops a packet (TTL 0) replies with an ICMP message, revealing each hop." },
+    { "front": "What is the purpose of the TTL field in an IPv4 header?", "back": "Each router decrements it by one; when it reaches zero the packet is discarded. This prevents packets from looping forever." },
+    { "front": "What is the difference between full-duplex and half-duplex?", "back": "Full-duplex sends and receives at the same time with no collisions. Half-duplex does one direction at a time and relies on CSMA/CD." },
+    { "front": "Collision domain vs broadcast domain: what is the difference?", "back": "A collision domain is a shared medium where frames can collide (each switch port is one). A broadcast domain is everything reached by a broadcast; it ends at a router or a VLAN boundary." }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "name": "CCNA: Switching, VLANs and Trunking",
+  "description": "VLANs, 802.1Q trunks, inter-VLAN routing, spanning tree",
+  "cards": [
+    { "front": "What is a VLAN?", "back": "A logical Layer 2 segment on a switch: its own broadcast domain, independent of physical port location." },
+    { "front": "What is the default VLAN on a Cisco switch?", "back": "VLAN 1. All ports belong to it until configured otherwise." },
+    { "front": "What is an access port?", "back": "A port that belongs to one VLAN and sends untagged frames, usually connected to an end device such as a PC." },
+    { "front": "What is a trunk port?", "back": "A port that carries several VLANs between switches (or to a router), tagging each frame with its VLAN ID." },
+    { "front": "Which standard defines VLAN tagging on trunks, and how big is the tag?", "back": "IEEE 802.1Q. It inserts a 4-byte tag that includes a 12-bit VLAN ID." },
+    { "front": "What is the native VLAN?", "back": "The VLAN whose frames travel untagged on an 802.1Q trunk. It is VLAN 1 by default." },
+    { "front": "How many VLAN IDs does 802.1Q allow, and which are usable?", "back": "4096 IDs (12 bits); 1 to 4094 are usable, 0 and 4095 are reserved." },
+    { "front": "Which commands put an interface into VLAN 10 as an access port?", "back": "In interface configuration mode: switchport mode access, then switchport access vlan 10." },
+    { "front": "Which command configures an interface as a trunk?", "back": "switchport mode trunk (on switches that also support ISL, first switchport trunk encapsulation dot1q)." },
+    { "front": "How can devices in different VLANs communicate?", "back": "Through a Layer 3 device: a router (router-on-a-stick) or a Layer 3 switch with SVIs." },
+    { "front": "What is router-on-a-stick?", "back": "One physical router interface connected to a trunk, with one subinterface per VLAN, routing between the VLANs." },
+    { "front": "What is an SVI?", "back": "A Switched Virtual Interface (interface vlan X): a virtual Layer 3 interface on a switch with an IP address, used for management or inter-VLAN routing." },
+    { "front": "What problem does Spanning Tree Protocol solve?", "back": "Layer 2 loops created by redundant links, which would cause broadcast storms and MAC table instability." },
+    { "front": "How is the STP root bridge elected?", "back": "The switch with the lowest bridge ID wins: lowest priority first, then lowest MAC address as a tie-breaker." },
+    { "front": "What is the default STP bridge priority on Cisco switches?", "back": "32768, plus the VLAN ID (extended system ID) in PVST+." },
+    { "front": "Name the STP port roles.", "back": "Root port, designated port, and non-designated (blocked or alternate) port." },
+    { "front": "What does PortFast do, and where must it never be enabled?", "back": "It lets an access port go straight to forwarding, skipping listening and learning. Never on ports that connect to other switches." },
+    { "front": "What does show mac address-table display?", "back": "Learned MAC addresses with their VLAN and the port each address was learned on." },
+    { "front": "What does show vlan brief display?", "back": "Each VLAN with its name, status and the access ports assigned to it." },
+    { "front": "What is DTP and what is the best practice around it?", "back": "Dynamic Trunking Protocol (Cisco proprietary) negotiates trunking automatically. Best practice: set port modes manually and disable DTP with switchport nonegotiate." }
+  ]
+}

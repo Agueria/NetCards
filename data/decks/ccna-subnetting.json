@@ -1,0 +1,31 @@
+{
+  "name": "CCNA: IPv4 Addressing and Subnetting",
+  "description": "Masks, CIDR, host counts, private ranges, IPv6 basics",
+  "cards": [
+    { "front": "How many bits are in an IPv4 address and how is it written?", "back": "32 bits, written as four decimal octets separated by dots, e.g. 192.168.1.10." },
+    { "front": "What does the subnet mask tell you?", "back": "Which bits of the address identify the network (1s) and which identify the host (0s)." },
+    { "front": "What is CIDR notation?", "back": "A slash followed by the number of network bits, e.g. /24 means 255.255.255.0." },
+    { "front": "Write the subnet mask for /26.", "back": "255.255.255.192" },
+    { "front": "Write the subnet mask for /20.", "back": "255.255.240.0" },
+    { "front": "How many usable host addresses does a /24 have?", "back": "254 (256 addresses minus the network and broadcast addresses)." },
+    { "front": "How many usable host addresses does a /30 have, and where is it typically used?", "back": "2. It is typical for point-to-point links between routers." },
+    { "front": "What is the formula for usable hosts in a subnet?", "back": "2^h - 2, where h is the number of host bits." },
+    { "front": "How many subnets do you get by borrowing 3 bits from a /24, and how many hosts does each have?", "back": "8 subnets of /27, each with 30 usable hosts." },
+    { "front": "What is the network address of 192.168.10.77/26?", "back": "192.168.10.64 (block size 64: subnets start at .0, .64, .128, .192)." },
+    { "front": "What is the broadcast address of 192.168.10.77/26?", "back": "192.168.10.127 (the last address before the next subnet at .128)." },
+    { "front": "What is the block size of a /28 in the last octet?", "back": "16 (256 - 240)." },
+    { "front": "List the three private IPv4 ranges defined in RFC 1918.", "back": "10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16." },
+    { "front": "What is the APIPA (link-local) IPv4 range and when is it used?", "back": "169.254.0.0/16. A host assigns itself an address from it when DHCP fails." },
+    { "front": "What is the IPv4 loopback range?", "back": "127.0.0.0/8, most commonly 127.0.0.1." },
+    { "front": "What are the first-octet ranges of class A, B and C addresses?", "back": "A: 1-126, B: 128-191, C: 192-223." },
+    { "front": "What is the class D range used for?", "back": "224.0.0.0 to 239.255.255.255, multicast." },
+    { "front": "What is VLSM?", "back": "Variable Length Subnet Masking: using different mask lengths inside one network so each subnet fits its number of hosts." },
+    { "front": "What is NAT and why is it used?", "back": "Network Address Translation rewrites private source addresses to a public address, letting many hosts share one public IP and conserving IPv4 space." },
+    { "front": "What is PAT (NAT overload)?", "back": "Many private addresses are translated to a single public address, with port numbers used to tell the sessions apart." },
+    { "front": "Which /27 subnet of 10.1.1.0/24 contains 10.1.1.100?", "back": "10.1.1.96/27 (range .96 to .127)." },
+    { "front": "What is the first usable address of 172.16.32.0/20?", "back": "172.16.32.1 (network 172.16.32.0, broadcast 172.16.47.255)." },
+    { "front": "How long is an IPv6 address and how is it written?", "back": "128 bits, written as eight groups of four hexadecimal digits separated by colons." },
+    { "front": "What are the two rules for shortening an IPv6 address?", "back": "Leading zeros in a group can be dropped, and one run of consecutive all-zero groups can be replaced by ::." },
+    { "front": "What is the IPv6 link-local prefix?", "back": "fe80::/10. Every IPv6 interface has a link-local address, used for communication on the local link." }
+  ]
+}

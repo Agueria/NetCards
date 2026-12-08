@@ -14,7 +14,7 @@
 
 // Bump this on every release. A changed sw.js makes the browser install the new worker, which
 // precaches the new files into a NEW cache; the old cache is deleted in 'activate'.
-const CACHE_NAME = 'netcards-v14';
+const CACHE_NAME = 'netcards-v15';
 
 // Everything the app needs to start offline. cache.addAll fails completely if one URL is missing,
 // so every new file must be added here (tools/check-precache.mjs verifies this later).
@@ -39,6 +39,7 @@ const PRECACHE = [
   './js/scheduler.js',
   './js/badge.js',
   './js/statsCalc.js',
+  './js/deckFormat.js',
   './js/media/camera.js',
   './js/media/recorder.js',
   './js/views/decks.js',
@@ -49,6 +50,11 @@ const PRECACHE = [
   './js/views/audioField.js',
   './js/views/study.js',
   './js/views/stats.js',
+  // Deck library: precached so it also works offline; refreshed in the background (Stale-While-Revalidate).
+  './data/catalog.json',
+  './data/decks/ccna-fundamentals.json',
+  './data/decks/ccna-subnetting.json',
+  './data/decks/ccna-switching.json',
 ];
 
 // 1) install: runs once per new worker version. waitUntil keeps the worker alive until precaching ends.
