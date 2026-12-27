@@ -1,9 +1,11 @@
-// app.js - entry point. Wires screens, service worker, online/offline banner and install support.
+// app.js - entry point. Wires screens, service worker, online/offline banner, install support,
+// the first-run starter deck and the app badge.
 import { $, setOfflineBanner, showToast } from './ui.js';
-import { registerRoute, startRouter } from './router.js';
+import { registerRoute, startRouter, refresh } from './router.js';
 import { registerServiceWorker } from './swRegister.js';
 import { initInstall } from './install.js';
 import { updateBadge } from './badge.js';
+import { seedIfFirstRun } from './library.js';
 import * as decksView from './views/decks.js';
 import * as deckView from './views/deck.js';
 import * as studyView from './views/study.js';
@@ -39,3 +41,12 @@ if (navigator.storage && navigator.storage.persist) {
 
 startRouter($('#view'));
 updateBadge(); // cards become due over time, so refresh the icon badge every time the app opens
+
+// First launch only: add the starter deck so the app is not empty. The first screen does not wait for
+// the download; once the deck is stored, the current screen is drawn again and the badge is updated.
+seedIfFirstRun().then((added) => {
+  if (added) {
+    refresh();
+    updateBadge();
+  }
+});

@@ -14,6 +14,8 @@ Run this after every milestone, on desktop Chrome and on the iPhone (live GitHub
 - [ ] Create deck → add 3 cards → reload → data persists (Application → IndexedDB → netcards).
 - [ ] Answer a few cards, then open Stats: the totals, the box bars and today's bar (the last one) change.
 - [ ] Edit a card, delete a card, rename deck, delete deck - each updates the screen without reload.
+- [ ] First launch (Application → Storage → Clear site data, then reload): the deck "CCNA: Network Fundamentals" appears and the library marks it "Added".
+- [ ] Deck library → Add another deck: it appears in the deck list with all its cards due. This also works offline.
 - [ ] Bump `CACHE_NAME` → reload → "New version available" toast → Reload → old cache gone.
 - [ ] Application → Manifest: no warnings; "Install" icon visible in the address bar.
 - [ ] Card editor → Take photo → allow the webcam → Capture → Save: the card list shows "photo" and the webcam light turns off when the camera dialog closes. Choose file with a PNG works too; Study shows the photo on the chosen side.

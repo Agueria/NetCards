@@ -1,9 +1,12 @@
-// views/decks.js - "Decks" screen (home): list decks with their due counts, create a deck, start studying.
+// views/decks.js - "Decks" screen (home): list decks with their due counts, create a deck, start studying,
+// and add ready-made decks from the deck library.
 import { getAll } from '../db.js';
 import { countDue } from '../scheduler.js';
-import { el } from '../ui.js';
+import { el, showToast } from '../ui.js';
 import { navigate, refresh } from '../router.js';
 import { getInstallState, promptInstall, dismissIosHint } from '../install.js';
+import { fetchCatalog, importDeckFromUrl } from '../library.js';
+import { updateBadge } from '../badge.js';
 import { openDeckDialog } from './deckDialog.js';
 
 export async function render(root) {
@@ -13,6 +16,7 @@ export async function render(root) {
   const dueTotal = countDue(cards, now);
   const installArea = el('div', { className: 'install-area' });
   fillInstallArea(installArea);
+  const libraryList = el('div'); // filled by fillLibrary() once the catalog has loaded
 
   root.append(
     el('div', { className: 'view-header' }, [
@@ -28,7 +32,14 @@ export async function render(root) {
       onClick: () => navigate('#/study/all'),
     }),
     renderDeckList(decks, cards, now),
+    el('section', { className: 'library' }, [
+      el('h2', { text: 'Deck library' }),
+      el('p', { className: 'deck-meta', text: 'Ready-made CCNA decks. An added deck is your own copy: edit it freely.' }),
+      libraryList,
+    ]),
   );
+  // Not awaited: the deck list is shown at once and the library fills in when the catalog arrives.
+  fillLibrary(libraryList, decks);
 
   // The install button can appear after the first render (beforeinstallprompt fires a bit later).
   const onInstallChange = () => fillInstallArea(installArea);
@@ -60,6 +71,47 @@ function renderDeckList(decks, cards, now) {
       ]),
     ]);
   }));
+}
+
+/** Lists the library decks. A library deck counts as added when one of the user's decks has the same name. */
+async function fillLibrary(list, decks) {
+  let catalog;
+  try {
+    catalog = await fetchCatalog(); // precached by the service worker, so this also works offline
+  } catch (error) {
+    console.error('Loading the deck library failed:', error);
+    list.append(el('p', { className: 'hint', text: 'The deck library could not be loaded. Please try again later.' }));
+    return;
+  }
+  const existingNames = new Set(decks.map((deck) => deck.name));
+  for (const item of catalog) {
+    const added = existingNames.has(item.name);
+    const button = el('button', { className: 'btn', type: 'button', text: added ? 'Added' : 'Add', disabled: added });
+    button.addEventListener('click', () => addFromLibrary(item, button));
+    list.append(el('div', { className: 'library-item' }, [
+      el('div', { className: 'grow' }, [
+        el('p', { className: 'card-front', text: item.name }),
+        el('p', { className: 'deck-meta', text: `${item.description} · ${item.cardCount} cards` }),
+      ]),
+      button,
+    ]));
+  }
+}
+
+/** Copies a library deck into IndexedDB. The button is disabled first, so a double tap cannot add the deck twice. */
+async function addFromLibrary(item, button) {
+  button.disabled = true;
+  try {
+    const deck = await importDeckFromUrl(`./${item.file}`);
+    showToast(`Deck "${deck.name}" added`);
+  } catch (error) {
+    console.error('Adding the library deck failed:', error);
+    showToast('Could not add the deck. Please try again.');
+    button.disabled = false;
+    return;
+  }
+  updateBadge(); // the new cards are due right away
+  refresh();     // draw the deck list and the "Added" state again from the database
 }
 
 /** Shows "Install app" (Chrome/Edge/Android), the iPhone instructions, or nothing - see install.js. */

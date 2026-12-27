@@ -36,10 +36,13 @@ export function registerServiceWorker() {
     }
   });
 
-  // When the new worker takes control, reload once so the page runs the new code.
+  // When a NEW version takes control (after "Reload"), reload once so the page runs the new code.
+  // On the very first visit there was no controller: the page already runs the newest code, so it must
+  // not reload (that would also interrupt the first-run starter deck).
+  const hadController = Boolean(navigator.serviceWorker.controller);
   let refreshing = false; // guard: controllerchange can fire more than once
   navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (refreshing) return;
+    if (!hadController || refreshing) return;
     refreshing = true;
     window.location.reload();
   });

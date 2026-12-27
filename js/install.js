@@ -4,6 +4,8 @@
 // We keep that event and call prompt() on it when the user taps our own "Install app" button.
 // iOS Safari never fires it: installing is manual (Share → Add to Home Screen), so there we show
 // a one-time hint instead.
+import { readFlag, writeFlag } from './flags.js';
+
 const IOS_HINT_KEY = 'netcards:iosHintDismissed';
 let deferredPrompt = null; // the saved beforeinstallprompt event, or null
 
@@ -51,21 +53,4 @@ function isStandalone() {
 /** Tells the Decks screen to re-render its install area (the button can appear after the first render). */
 function notify() {
   window.dispatchEvent(new CustomEvent('netcards:install-changed'));
-}
-
-// localStorage can throw in private browsing mode, so both helpers are guarded.
-function readFlag(key) {
-  try {
-    return localStorage.getItem(key) === '1';
-  } catch {
-    return false;
-  }
-}
-
-function writeFlag(key) {
-  try {
-    localStorage.setItem(key, '1');
-  } catch {
-    // private mode or storage disabled: the flag simply does not persist
-  }
 }
